@@ -1,0 +1,1209 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Neogi for netrokona</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-green: #1a5f3f;
+            --secondary-green: #2d8659;
+            --light-green: #4CAF50;
+            --dark-green: #0d3d27;
+            --accent-gold: #ffd700;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', 'Segoe UI', sans-serif;
+            overflow-x: hidden;
+            background: #000;
+            color: #fff;
+        }
+
+        /* Particle Background */
+        #particles-js {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            z-index: 0;
+            background: linear-gradient(135deg, #0a0e0d 0%, #1a5f3f 50%, #0a0e0d 100%);
+        }
+
+        /* Loading Screen */
+        .loading-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, var(--dark-green) 0%, var(--primary-green) 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 9999;
+            transition: opacity 0.5s, visibility 0.5s;
+        }
+
+        .loading-screen.hidden {
+            opacity: 0;
+            visibility: hidden;
+        }
+
+        .loader {
+            width: 80px;
+            height: 80px;
+            border: 4px solid rgba(255, 255, 255, 0.1);
+            border-top: 4px solid var(--accent-gold);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 1.5rem 5%;
+            background: rgba(10, 14, 13, 0.9);
+            backdrop-filter: blur(20px);
+            z-index: 1000;
+            transition: all 0.3s;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        nav.scrolled {
+            padding: 1rem 5%;
+            background: rgba(10, 14, 13, 0.98);
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+        }
+
+        nav .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, var(--accent-gold), var(--light-green));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 2.5rem;
+        }
+
+        nav a {
+            color: #fff;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1rem;
+            position: relative;
+            padding: 0.5rem 0;
+            transition: color 0.3s;
+        }
+
+        nav a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--accent-gold);
+            transition: width 0.3s;
+        }
+
+        nav a:hover::after {
+            width: 100%;
+        }
+
+        nav a:hover {
+            color: var(--accent-gold);
+        }
+
+        /* Hero Section */
+        .hero {
+            position: relative;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            z-index: 1;
+        }
+
+        .hero-background {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(10, 14, 13, 0.8), rgba(26, 95, 63, 0.7));
+            z-index: 1;
+        }
+
+        .hero-image-placeholder {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            color: rgba(255, 255, 255, 0.1);
+            z-index: 0;
+            background: radial-gradient(circle at center, rgba(26, 95, 63, 0.4), transparent);
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            max-width: 1200px;
+            padding: 2rem;
+        }
+
+        /* Candidate Image Circle */
+        .candidate-image-circle {
+            width: 220px;
+            height: 220px;
+            border-radius: 50%;
+            margin: 0 auto 2rem;
+            overflow: hidden;
+            border: 5px solid var(--accent-gold);
+            box-shadow: 0 0 40px rgba(255, 215, 0, 0.5),
+                        0 0 80px rgba(255, 215, 0, 0.3);
+            animation: fadeInScale 1s ease-out;
+            position: relative;
+            background: linear-gradient(135deg, var(--primary-green), var(--secondary-green));
+        }
+
+        .candidate-image-circle img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .candidate-image-circle:not(:has(img))::before {
+            content: '📸';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 4rem;
+            opacity: 0.3;
+        }
+
+        @keyframes fadeInScale {
+            0% {
+                opacity: 0;
+                transform: scale(0.5);
+            }
+            100% {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        .hero-subtitle {
+            font-size: 1.2rem;
+            color: var(--accent-gold);
+            text-transform: uppercase;
+            letter-spacing: 4px;
+            margin-bottom: 1rem;
+            animation: fadeInDown 1s ease-out;
+            font-weight: 600;
+        }
+
+        .hero h1 {
+            font-size: 6rem;
+            font-weight: 800;
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, #fff, var(--accent-gold), #fff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: fadeInUp 1s ease-out 0.3s both;
+            line-height: 1.2;
+            text-shadow: 0 0 60px rgba(255, 215, 0, 0.3);
+        }
+
+        .hero-description {
+            font-size: 1.5rem;
+            color: rgba(255, 255, 255, 0.9);
+            margin-bottom: 3rem;
+            animation: fadeInUp 1s ease-out 0.6s both;
+            line-height: 1.8;
+            text-shadow: 0 2px 20px rgba(0, 0, 0, 0.5);
+        }
+
+        .cta-button {
+            display: inline-block;
+            padding: 1.2rem 3rem;
+            background: linear-gradient(135deg, var(--accent-gold), #ffed4e);
+            color: var(--dark-green);
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 1.1rem;
+            transition: all 0.3s;
+            animation: fadeInUp 1s ease-out 0.9s both;
+            box-shadow: 0 10px 40px rgba(255, 215, 0, 0.4);
+            position: relative;
+            overflow: hidden;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .cta-button::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+            transition: left 0.5s;
+        }
+
+        .cta-button:hover::before {
+            left: 100%;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 60px rgba(255, 215, 0, 0.6);
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Sections */
+        section {
+            position: relative;
+            z-index: 1;
+            padding: 100px 5%;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            font-size: 4rem;
+            font-weight: 800;
+            text-align: center;
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, #fff, var(--accent-gold));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            font-size: 1.3rem;
+            color: rgba(255, 255, 255, 0.7);
+            margin-bottom: 4rem;
+        }
+
+        /* Stats Section */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 4rem;
+        }
+
+        .stat-card {
+            background: rgba(26, 95, 63, 0.2);
+            backdrop-filter: blur(10px);
+            padding: 3rem 2rem;
+            border-radius: 20px;
+            text-align: center;
+            border: 1px solid rgba(255, 215, 0, 0.2);
+            transition: all 0.3s;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--accent-gold);
+            box-shadow: 0 20px 60px rgba(255, 215, 0, 0.3);
+        }
+
+        .stat-number {
+            font-size: 4rem;
+            font-weight: 800;
+            color: var(--accent-gold);
+            margin-bottom: 0.5rem;
+            display: block;
+        }
+
+        .stat-label {
+            font-size: 1.2rem;
+            color: rgba(255, 255, 255, 0.9);
+            font-weight: 600;
+        }
+
+        /* Manifesto Cards */
+        .manifesto-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2.5rem;
+            margin-top: 4rem;
+        }
+
+        .manifesto-card {
+            background: rgba(26, 95, 63, 0.2);
+            backdrop-filter: blur(10px);
+            padding: 2.5rem;
+            border-radius: 20px;
+            border: 1px solid rgba(255, 215, 0, 0.2);
+            transition: all 0.3s;
+        }
+
+        .manifesto-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--accent-gold);
+            box-shadow: 0 20px 60px rgba(255, 215, 0, 0.3);
+        }
+
+        .manifesto-icon {
+            font-size: 4rem;
+            display: block;
+            margin-bottom: 1.5rem;
+        }
+
+        .manifesto-card h3 {
+            font-size: 1.8rem;
+            color: var(--accent-gold);
+            margin-bottom: 1rem;
+            font-weight: 700;
+        }
+
+        .manifesto-card p {
+            color: rgba(255, 255, 255, 0.85);
+            line-height: 1.8;
+            font-size: 1.05rem;
+        }
+
+        /* About Section */
+        .about-content {
+            display: grid;
+            grid-template-columns: 400px 1fr;
+            gap: 4rem;
+            align-items: center;
+            margin-top: 4rem;
+        }
+
+        .about-image {
+            width: 400px;
+            height: 500px;
+            border-radius: 20px;
+            overflow: hidden;
+            border: 3px solid var(--accent-gold);
+            box-shadow: 0 20px 60px rgba(255, 215, 0, 0.3);
+            position: relative;
+            background: linear-gradient(135deg, var(--primary-green), var(--secondary-green));
+        }
+
+        .about-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .about-image:not(:has(img))::before {
+            content: '📸';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 5rem;
+            opacity: 0.3;
+        }
+
+        .about-text h3 {
+            font-size: 2.5rem;
+            color: var(--accent-gold);
+            margin-bottom: 1.5rem;
+            font-weight: 700;
+        }
+
+        .about-text p {
+            color: rgba(255, 255, 255, 0.85);
+            line-height: 1.9;
+            font-size: 1.1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        /* Social Grid */
+        .social-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 4rem;
+        }
+
+        .social-card {
+            background: rgba(26, 95, 63, 0.2);
+            backdrop-filter: blur(10px);
+            padding: 3rem 2rem;
+            border-radius: 20px;
+            text-align: center;
+            border: 1px solid rgba(255, 215, 0, 0.2);
+            transition: all 0.3s;
+            text-decoration: none;
+            color: #fff;
+        }
+
+        .social-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--accent-gold);
+            box-shadow: 0 20px 60px rgba(255, 215, 0, 0.3);
+        }
+
+        .social-icon {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .social-card h4 {
+            font-size: 1.5rem;
+            color: var(--accent-gold);
+            margin-bottom: 0.5rem;
+            font-weight: 700;
+        }
+
+        .social-card p {
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        /* Footer with Hero Effect */
+        footer {
+            position: relative;
+            padding: 80px 5%;
+            text-align: center;
+            overflow: hidden;
+            z-index: 1;
+        }
+
+        footer::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(10, 14, 13, 0.9), rgba(26, 95, 63, 0.8));
+            z-index: -1;
+        }
+
+        footer::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at center, rgba(255, 215, 0, 0.1), transparent);
+            z-index: -1;
+            animation: pulse 4s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                opacity: 0.3;
+                transform: scale(1);
+            }
+            50% {
+                opacity: 0.6;
+                transform: scale(1.1);
+            }
+        }
+
+        footer p {
+            font-size: 1.1rem;
+            color: rgba(255, 255, 255, 0.9);
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
+        }
+
+        /* Reveal Animation */
+        .reveal {
+            opacity: 0;
+            transform: translateY(50px);
+            transition: all 0.8s ease-out;
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 1024px) {
+            .hero h1 {
+                font-size: 4rem;
+            }
+
+            .section-title {
+                font-size: 3rem;
+            }
+
+            .about-content {
+                grid-template-columns: 1fr;
+                gap: 3rem;
+            }
+
+            .about-image {
+                width: 100%;
+                max-width: 400px;
+                margin: 0 auto;
+            }
+        }
+
+        @media (max-width: 768px) {
+            nav {
+                padding: 1rem 4%;
+            }
+
+            nav .nav-container {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            .logo {
+                font-size: 1.5rem;
+            }
+
+            nav ul {
+                gap: 1rem;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            nav a {
+                font-size: 0.85rem;
+                padding: 0.3rem 0;
+            }
+
+            .hero {
+                height: auto;
+                min-height: 100vh;
+                padding: 120px 0 60px;
+            }
+
+            .hero-content {
+                padding: 1rem;
+            }
+
+            .candidate-image-circle {
+                width: 160px;
+                height: 160px;
+                margin-bottom: 1.5rem;
+            }
+
+            .candidate-image-circle::before {
+                font-size: 3rem;
+            }
+
+            .hero-subtitle {
+                font-size: 0.85rem;
+                letter-spacing: 2px;
+                margin-bottom: 0.8rem;
+            }
+
+            .hero h1 {
+                font-size: 2.8rem;
+                margin-bottom: 0.8rem;
+            }
+
+            .hero-description {
+                font-size: 1rem;
+                line-height: 1.6;
+                margin-bottom: 2rem;
+            }
+
+            .cta-button {
+                padding: 1rem 2rem;
+                font-size: 0.95rem;
+            }
+
+            .section-title {
+                font-size: 2rem;
+                line-height: 1.3;
+            }
+
+            .section-subtitle {
+                font-size: 1rem;
+                margin-bottom: 2.5rem;
+            }
+
+            .manifesto-grid,
+            .stats-grid,
+            .social-grid {
+                grid-template-columns: 1fr;
+                gap: 1.5rem;
+            }
+
+            .stat-card {
+                padding: 2rem 1.5rem;
+            }
+
+            .stat-number {
+                font-size: 3rem;
+            }
+
+            .stat-label {
+                font-size: 1rem;
+            }
+
+            .manifesto-card {
+                padding: 2rem 1.5rem;
+            }
+
+            .manifesto-icon {
+                font-size: 3rem;
+                margin-bottom: 1rem;
+            }
+
+            .manifesto-card h3 {
+                font-size: 1.5rem;
+                margin-bottom: 0.8rem;
+            }
+
+            .manifesto-card p {
+                font-size: 0.95rem;
+                line-height: 1.6;
+            }
+
+            .about-content {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+
+            .about-image {
+                width: 100%;
+                height: 400px;
+                max-width: 100%;
+            }
+
+            .about-image::before {
+                font-size: 4rem;
+            }
+
+            .about-text h3 {
+                font-size: 1.8rem;
+                margin-bottom: 1rem;
+            }
+
+            .about-text p {
+                font-size: 0.95rem;
+                line-height: 1.7;
+                margin-bottom: 1rem;
+            }
+
+            .social-card {
+                padding: 2.5rem 1.5rem;
+            }
+
+            .social-icon {
+                font-size: 3rem;
+            }
+
+            .social-card h4 {
+                font-size: 1.3rem;
+            }
+
+            section {
+                padding: 50px 4%;
+            }
+
+            footer {
+                padding: 50px 4%;
+            }
+
+            footer p {
+                font-size: 0.95rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+
+            .hero-description {
+                font-size: 0.9rem;
+            }
+
+            .candidate-image-circle {
+                width: 140px;
+                height: 140px;
+            }
+
+            .section-title {
+                font-size: 1.7rem;
+            }
+
+            .section-subtitle {
+                font-size: 0.9rem;
+            }
+
+            .stat-number {
+                font-size: 2.5rem;
+            }
+
+            .manifesto-card h3 {
+                font-size: 1.3rem;
+            }
+
+            .about-text h3 {
+                font-size: 1.5rem;
+            }
+
+            .about-image {
+                height: 350px;
+            }
+        }
+
+        /* Developer Credit Badge */
+        .developer-badge {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            z-index: 999;
+            background: linear-gradient(135deg, rgba(26, 95, 63, 0.95), rgba(45, 134, 89, 0.95));
+            backdrop-filter: blur(10px);
+            padding: 12px 20px;
+            border-radius: 50px;
+            border: 2px solid var(--accent-gold);
+            box-shadow: 0 8px 32px rgba(255, 215, 0, 0.3);
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .developer-badge:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 40px rgba(255, 215, 0, 0.5);
+            border-color: #ffed4e;
+        }
+
+        .developer-badge-icon {
+            font-size: 1.2rem;
+        }
+
+        .developer-badge-text {
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: #fff;
+        }
+
+        .developer-badge-name {
+            font-size: 0.95rem;
+            font-weight: 700;
+            color: var(--accent-gold);
+        }
+
+        @media (max-width: 768px) {
+            .developer-badge {
+                bottom: 10px;
+                right: 10px;
+                padding: 10px 15px;
+            }
+
+            .developer-badge-icon {
+                font-size: 1rem;
+            }
+
+            .developer-badge-text {
+                font-size: 0.75rem;
+            }
+
+            .developer-badge-name {
+                font-size: 0.85rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Loading Screen -->
+    <div class="loading-screen" id="loadingScreen">
+        <div class="loader"></div>
+    </div>
+
+    <!-- Particles Background -->
+    <div id="particles-js"></div>
+
+    <!-- Navigation -->
+    <nav id="navbar">
+        <div class="nav-container">
+            <div class="logo">নেত্রকোনা-৩</div>
+            <ul>
+                <li><a href="#home">হোম</a></li>
+                <li><a href="#manifesto">প্রতিশ্রুতি</a></li>
+                <li><a href="#about">পরিচিতি</a></li>
+                <li><a href="#contact">যোগাযোগ</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="hero-image-placeholder"></div>
+        <div class="hero-background"></div>
+        <div class="hero-content">
+            <!-- Candidate Image Circle -->
+            <div class="candidate-image-circle">
+                <img src="niogi.jpg" alt="প্রার্থীর ছবি">
+            </div>
+            
+            <div class="hero-subtitle">নির্বাচনী ক্যাম্পেইন ২০২৬</div>
+            <h1>নেত্রকোনা-৩</h1>
+            <p class="hero-description">
+                পরিবর্তনের নতুন অধ্যায়<br>
+                আপনার স্বপ্ন, আমাদের প্রতিশ্রুতি
+            </p>
+            <a href="#manifesto" class="cta-button">আমাদের প্রতিশ্রুতি দেখুন</a>
+        </div>
+    </section>
+
+    <main>
+        <!-- Stats Section -->
+        <section id="stats">
+            <h2 class="section-title">কেন্দুয়া-আটপাড়া</h2>
+            <p class="section-subtitle">এই আসনে মোট ভোটার</p>
+            <div class="stats-grid">
+                <div class="stat-card reveal">
+                    <span class="stat-number">৪২০৬৮৬</span>
+                    <span class="stat-label">মোট ভোটার আছে</span>
+                </div>
+                <div class="stat-card reveal">
+                    <span class="stat-number">২১৪৮৮৩</span>
+                    <span class="stat-label">পুরুষ ভোটার</span>
+                </div>
+                <div class="stat-card reveal">
+                    <span class="stat-number">২০৫৭৯৪ </span>
+                    <span class="stat-label">নারী ভোটার</span>
+                </div>
+                <div class="stat-card reveal">
+                    <span class="stat-number">৯</span>
+                    <span class="stat-label">তৃতীয় লিঙ্গের ভোটার</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Manifesto Section -->
+        <section id="manifesto">
+            <h2 class="section-title">আমাদের প্রতিশ্রুতি</h2>
+            <p class="section-subtitle">একটি সমৃদ্ধ নেত্রকোনা-৩ এর জন্য আমাদের পরিকল্পনা</p>
+            <div class="manifesto-grid">
+                <div class="manifesto-card reveal">
+                    <span class="manifesto-icon">🥅</span>
+                    <h3>সামাজিক ও সাংস্কৃতিক উন্নয়ন</h3>
+                    <p>প্রতিটি ইউনিয়নে খেলার মাঠ, পার্ক ও কমিউনিটি সেন্টার নির্মাণ করে সামাজিক ও সাংস্কৃতিক কর্মকাণ্ডের সুযোগ বৃদ্ধি করা।</p>
+                </div>
+                <div class="manifesto-card reveal">
+                    <span class="manifesto-icon">🌿</span>
+                    <h3>কৃষি বিপ্লব</h3>
+                    <p>কৃষকদের জন্য উন্নত বীজ, চারা ও কৃষি উপকরণ সরবরাহ; বীজ নার্সারি, কৃষি তথ্যকেন্দ্র, কৃষি ক্লিনিক ও আধুনিক প্রশিক্ষণের ব্যবস্থা করা।</p>
+                </div>
+                <div class="manifesto-card reveal">
+                    <span class="manifesto-icon">🏗️</span>
+                    <h3>অবকাঠামো উন্নয়ন</h3>
+                    <p>আধুনিক রাস্তাঘাট নির্মাণ। উন্নত নিকাশী ও পয়ঃনিষ্কাশন ব্যবস্থা। পার্ক, খেলার মাঠ ও সামাজিক অবকাঠামো সৃষ্টি।</p>
+                </div>
+                <div class="manifesto-card reveal">
+                    <span class="manifesto-icon">☪️</span>
+                    <h3>লোকজ সংস্কৃতি উন্নয়ন</h3>
+                    <p>স্থানীয় লোকজ সংস্কৃতি, খেলাধুলা ও ঐতিহ্য রক্ষায় এবং এর প্রসারে নিয়মিত সাংস্কৃতিক উৎসব, প্রতিযোগিতা ও মেলার আয়োজন করা।</p>
+                </div>
+                <div class="manifesto-card reveal">
+                    <span class="manifesto-icon">🌳</span>
+                    <h3>পরিবেশ সংরক্ষণ</h3>
+                    <p>সবুজায়ন কর্মসূচি ও বৃক্ষরোপণ। আধুনিক বর্জ্য ব্যবস্থাপনা সিস্টেম। পরিবেশবান্ধব উন্নয়ন নীতি বাস্তবায়ন।</p>
+                </div>
+                <div class="manifesto-card reveal">
+                    <span class="manifesto-icon">⚖️</span>
+                    <h3>সুশাসন প্রতিষ্ঠা</h3>
+                    <p>স্বচ্ছতা ও জবাবদিহিতা নিশ্চিত করা। দুর্নীতিমুক্ত প্রশাসন। জনগণের কাছে সরাসরি জবাবদিহি ব্যবস্থা।</p>
+                </div>
+                <div class="manifesto-card reveal">
+                    <span class="manifesto-icon">👷‍♂️</span>
+                    <h3>শ্রমিক ন্যায্য মজুরি প্রতিষ্ঠা</h3>
+                    <p>ন্যায্য মজুরি ও নিরাপদ কর্মপরিবেশ নিশ্চিত করে শ্রমিক কল্যাণ বৃদ্ধির মাধ্যমে দক্ষ মানবসম্পদ গড়ে তুলে টেকসই অর্থনীতি প্রতিষ্ঠা করা।</p>
+                </div>
+                <div class="manifesto-card reveal">
+                    <span class="manifesto-icon">💧</span>
+                    <h3>বিশুদ্ধ পানি</h3>
+                    <p>সকলের জন্য বিশুদ্ধ পানি ও স্বাস্থ্যসম্মত স্যানিটেশন সুবিধা নিশ্চিত করা।</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- About Section -->
+        <section id="about">
+            <h2 class="section-title">প্রার্থী পরিচিতি</h2>
+            <p class="section-subtitle">বীর মুক্তিযোদ্ধার সন্তান ও শিক্ষাবিদ</p>
+            <div class="about-content reveal">
+                <div class="about-image">
+                    <img src="long img.jpg" alt="প্রার্থীর পরিচয়">
+                </div>
+                <div class="about-text">
+                    <h3>মো: খায়রুল কবীর নিয়োগী</h3>
+                    <p>
+                        ঢাকা বিশ্ববিদ্যালয় থেকে সমাজকল্যাণে অনার্স–মাস্টার্স সম্পন্ন করা একজন শিক্ষাবিদ, যিনি মানুষের কল্যাণকেই জীবনের মূল দর্শন হিসেবে ধারণ করেন।
+                    </p>
+                    <p>
+                        প্রায় তিন দশক ধরে কলেজ শিক্ষকতা করে হাজারো শিক্ষার্থী গড়ে তুলেছেন—শিক্ষাক্ষেত্রে সততা ও নিষ্ঠার এক নির্ভরযোগ্য নাম।
+                    </p>
+                    <p>
+                        বীর মুক্তিযোদ্ধা ও অবসরপ্রাপ্ত সেনা কর্মকর্তা তাহের উদ্দিন নিয়োগীর সন্তান হিসেবে দেশপ্রেম ও শৃঙ্খলা তার পারিবারিক শিক্ষা।
+                    </p>
+                    <p>
+                        কেন্দুয়া উপজেলা জামায়াতের সাবেক আমীরসহ জেলা পর্যায়ে গুরুত্বপূর্ণ দায়িত্ব পালন করে মাঠপর্যায়ের রাজনীতিতে অভিজ্ঞ নেতৃত্ব দিয়েছেন।
+                    </p>
+                    <p>
+                        ছাত্রজীবন থেকেই সংগঠিত রাজনীতির সঙ্গে যুক্ত থেকে আদর্শের প্রশ্নে আপসহীন অবস্থান বজায় রেখেছেন—যা তাকে জনআস্থার জায়গায় নিয়ে আসে।
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contact" class="contact-section">
+            <h2 class="section-title">যোগাযোগ করুন</h2>
+            <p class="section-subtitle">আপনার মতামত আমাদের কাছে গুরুত্বপূর্ণ</p>
+            <div class="social-grid">
+                <a href="https://www.facebook.com/khairulkabir.neogi.5" class="social-card reveal" target="_blank">
+                    <div class="social-icon">𝐟</div>
+                    <h4>Facebook</h4>
+                    <p>আমাদের ফলো করুন</p>
+                </a>
+                <a href="mailto:info@dhaka8.com" class="social-card reveal">
+                    <div class="social-icon">📧</div>
+                    <h4>Email</h4>
+                    <p>মেসেজ পাঠান</p>
+                </a>
+                <a href="tel:+8801712-350341" class="social-card reveal">
+                    <div class="social-icon">📞</div>
+                    <h4>Phone</h4>
+                    <p>কল করুন</p>
+                </a>
+                <a href="https://twitter.com" class="social-card reveal" target="_blank">
+                    <div class="social-icon">𝕏</div>
+                    <h4>Twitter</h4>
+                    <p>টুইট দেখুন</p>
+                </a>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer with Hero Effect -->
+    <footer>
+        <p>&copy; 2026 নেত্রকোনা-৩ নির্বাচনী ক্যাম্পেইন | সর্বস্বত্ব সংরক্ষিত</p>
+        <p style="margin-top: 1rem; font-size: 0.9rem;">চলো একসাথে গড়ি বাংলাদেশ</p>
+    </footer>
+
+    <a href="https://www.facebook.com/sourov.ahomed.2024" 
+       class="developer-badge" 
+       target="_blank"
+       title="Website Developer">
+        <span class="developer-badge-icon">💻</span>
+        <div>
+            <div class="developer-badge-text">Developed by</div>
+            <div class="developer-badge-name">Sourov Bhuiyan</div>
+        </div>
+    </a>
+
+    <!-- Particles.js Library -->
+    <script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
+    
+    <script>
+        // Loading Screen
+        window.addEventListener('load', function() {
+            setTimeout(function() {
+                document.getElementById('loadingScreen').classList.add('hidden');
+            }, 1500);
+        });
+
+        // Particles.js Configuration
+        particlesJS('particles-js', {
+            particles: {
+                number: { value: 80, density: { enable: true, value_area: 800 } },
+                color: { value: '#ffd700' },
+                shape: { type: 'circle' },
+                opacity: {
+                    value: 0.3,
+                    random: true,
+                    anim: { enable: true, speed: 1, opacity_min: 0.1, sync: false }
+                },
+                size: {
+                    value: 3,
+                    random: true,
+                    anim: { enable: true, speed: 2, size_min: 0.1, sync: false }
+                },
+                line_linked: {
+                    enable: true,
+                    distance: 150,
+                    color: '#ffd700',
+                    opacity: 0.2,
+                    width: 1
+                },
+                move: {
+                    enable: true,
+                    speed: 2,
+                    direction: 'none',
+                    random: false,
+                    straight: false,
+                    out_mode: 'out',
+                    bounce: false
+                }
+            },
+            interactivity: {
+                detect_on: 'canvas',
+                events: {
+                    onhover: { enable: true, mode: 'grab' },
+                    onclick: { enable: true, mode: 'push' },
+                    resize: true
+                },
+                modes: {
+                    grab: { distance: 140, line_linked: { opacity: 0.5 } },
+                    push: { particles_nb: 4 }
+                }
+            },
+            retina_detect: true
+        });
+
+        // Smooth Scrolling
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+
+        // Navbar Scroll Effect
+        window.addEventListener('scroll', function() {
+            const navbar = document.getElementById('navbar');
+            if (window.scrollY > 100) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+
+        // Scroll Reveal Animation
+        function reveal() {
+            const reveals = document.querySelectorAll('.reveal');
+            
+            reveals.forEach(element => {
+                const windowHeight = window.innerHeight;
+                const elementTop = element.getBoundingClientRect().top;
+                const elementVisible = 150;
+                
+                if (elementTop < windowHeight - elementVisible) {
+                    element.classList.add('active');
+                }
+            });
+        }
+
+        window.addEventListener('scroll', reveal);
+        reveal(); // Initial check
+
+        // Counter Animation for Stats
+        function animateCounters() {
+            const counters = document.querySelectorAll('.stat-number');
+            const speed = 200;
+
+            counters.forEach(counter => {
+                const updateCount = () => {
+                    const target = counter.innerText;
+                    const count = 0;
+                    const inc = Math.ceil(parseInt(target.replace(/\D/g, '')) / speed);
+
+                    if (counter.dataset.animated !== 'true') {
+                        counter.dataset.animated = 'true';
+                        
+                        const interval = setInterval(() => {
+                            const current = parseInt(counter.innerText.replace(/\D/g, '')) || 0;
+                            
+                            if (current < parseInt(target.replace(/\D/g, ''))) {
+                                counter.innerText = (current + inc) + target.replace(/[0-9]/g, '');
+                            } else {
+                                counter.innerText = target;
+                                clearInterval(interval);
+                            }
+                        }, 10);
+                    }
+                };
+
+                const observer = new IntersectionObserver((entries) => {
+                    entries.forEach(entry => {
+                        if (entry.isIntersecting) {
+                            updateCount();
+                        }
+                    });
+                }, { threshold: 0.5 });
+
+                observer.observe(counter);
+            });
+        }
+
+        animateCounters();
+    </script>
+</body>
+</html>
